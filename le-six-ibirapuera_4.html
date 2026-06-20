@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Six Ibirapuera | Lançamento de Alto Padrão</title>
+<meta name="description" content="Le Six Ibirapuera — apartamentos de 196 a 254m², 3 ou 4 suítes, 3 ou 4 vagas. Frente ao Parque Ibirapuera. Garanta condições de pré-lançamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg: #F7F3EA;
+    --surface: #EEE8D9;
+    --surface-2: #E4DCC7;
+    --ink: #15201B;
+    --ink-soft: #2A352E;
+    --forest: #2B4A37;
+    --forest-deep: #16261D;
+    --bronze: #A9824F;
+    --bronze-light: #D8C39C;
+    --muted: #6E7A6F;
+    --line: rgba(21,32,27,0.12);
+    --line-light: rgba(247,243,234,0.22);
+    --shadow: 0 24px 60px -24px rgba(21,32,27,0.35);
+    --radius: 2px;
+    --maxw: 1180px;
+    --ff-display: "Fraunces", Georgia, serif;
+    --ff-body: "Manrope", -apple-system, "Segoe UI", sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--ff-body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3{font-family:var(--ff-display); margin:0; font-weight:500; letter-spacing:-0.01em;}
+  p{margin:0;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--ff-body);
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:12px;
+    font-weight:700;
+    color:var(--bronze);
+  }
+
+  /* placeholder visual tag — every illustrative asset carries one of these,
+     matching the genre convention; swap the element's background/image and
+     keep or remove the tag as you wish. */
+  .placeholder{
+    position:relative;
+    background:
+      radial-gradient(120% 140% at 15% 10%, rgba(216,195,156,0.18), transparent 55%),
+      linear-gradient(155deg, var(--forest-deep) 0%, var(--forest) 58%, #223828 100%);
+    overflow:hidden;
+  }
+  .placeholder::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 60 C100 100 140 20 240 60 S 340 120 400 80'/%3E%3Cpath d='M0 160 C110 200 150 120 250 160 S 350 220 400 180'/%3E%3Cpath d='M0 260 C100 300 160 220 260 260 S 360 320 400 280'/%3E%3Cpath d='M0 350 C100 390 150 320 260 350 S 360 400 400 370'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:480px 480px;
+    opacity:0.9;
+  }
+  .placeholder-tag{
+    position:absolute; left:16px; bottom:16px; z-index:2;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(247,243,234,0.78);
+    background:rgba(21,32,27,0.45);
+    border:1px solid rgba(247,243,234,0.25);
+    padding:6px 10px;
+    backdrop-filter:blur(2px);
+  }
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+  }
+  .nav.is-scrolled{
+    background:rgba(247,243,234,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; flex-direction:column; line-height:1; cursor:pointer;}
+  .brand-main{font-family:var(--ff-display); font-size:21px; font-weight:600; letter-spacing:0.02em; color:var(--ink);}
+  .nav.is-scrolled .brand-main, .nav.is-scrolled .brand-sub{color:var(--ink);}
+  .brand:not(.dark) .brand-main{color:var(--ink);}
+  body .nav:not(.is-scrolled) .brand-main{color:#F7F3EA;}
+  body .nav:not(.is-scrolled) .brand-sub{color:var(--bronze-light);}
+  .brand-sub{
+    font-size:10px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--bronze); margin-top:3px; font-weight:700;
+  }
+  .nav-links{display:flex; align-items:center; gap:36px;}
+  .nav-links a{
+    font-size:13px; font-weight:600; letter-spacing:0.03em;
+    color:#F7F3EA; opacity:0.88; transition:opacity 0.2s ease;
+    padding:4px 0; border-bottom:1px solid transparent;
+  }
+  .nav.is-scrolled .nav-links a{color:var(--ink-soft);}
+  .nav-links a:hover{opacity:1; border-bottom-color:var(--bronze);}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:0.02em;
+    color:var(--ink) !important; background:var(--bronze-light);
+    padding:11px 20px; border:1px solid var(--bronze-light);
+    transition:background 0.2s ease, color 0.2s ease;
+    opacity:1 !important;
+  }
+  .nav-cta:hover{background:transparent; color:#F7F3EA !important; border-color:#F7F3EA;}
+  .nav.is-scrolled .nav-cta{color:var(--ink) !important; background:var(--bronze); border-color:var(--bronze);}
+  .nav.is-scrolled .nav-cta:hover{background:transparent; color:var(--ink) !important; border-color:var(--ink);}
+
+  .burger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:32px; height:32px; background:none; border:none; cursor:pointer; padding:0; z-index:101;
+  }
+  .burger span{display:block; width:100%; height:1.5px; background:#F7F3EA; transition:transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;}
+  .nav.is-scrolled .burger span{background:var(--ink);}
+  .burger.is-open span{background:#F7F3EA !important;}
+  .burger.is-open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .burger.is-open span:nth-child(2){opacity:0;}
+  .burger.is-open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--forest-deep); z-index:99;
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    padding:0 32px; gap:26px;
+    transform:translateY(-100%); transition:transform 0.45s cubic-bezier(.6,0,.2,1);
+  }
+  .mobile-menu.is-open{transform:translateY(0);}
+  .mobile-menu a{font-family:var(--ff-display); font-size:34px; color:#F7F3EA; font-weight:400;}
+  .mobile-menu .nav-cta{margin-top:18px; color:var(--ink) !important;}
+  .mobile-menu-foot{position:absolute; bottom:40px; left:32px; right:32px; font-size:12px; color:var(--bronze-light); letter-spacing:0.05em;}
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:flex-end;
+    color:#F7F3EA;
+  }
+  .hero .placeholder{position:absolute; inset:0;}
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(13,20,16,0.35) 0%, rgba(13,20,16,0.15) 38%, rgba(13,20,16,0.85) 100%);
+  }
+  .hero-inner{position:relative; z-index:2; width:100%; padding-bottom:120px; padding-top:170px;}
+  .hero-eyebrow{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
+  .hero-eyebrow .rule{width:34px; height:1px; background:var(--bronze-light);}
+  .hero-eyebrow span{font-size:12px; letter-spacing:0.22em; text-transform:uppercase; font-weight:700; color:var(--bronze-light);}
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 84px);
+    line-height:1.03;
+    max-width:880px;
+    font-weight:500;
+  }
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--bronze-light);}
+  .hero-sub{
+    margin-top:24px; max-width:520px; font-size:17px; line-height:1.6;
+    color:rgba(247,243,234,0.82); font-weight:400;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--ff-body); font-size:14px; font-weight:700; letter-spacing:0.01em;
+    padding:16px 28px; border:1px solid transparent; cursor:pointer;
+    transition:transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--bronze); color:var(--ink);}
+  .btn-primary:hover{background:var(--bronze-light);}
+  .btn-ghost{border-color:rgba(247,243,234,0.45); color:#F7F3EA;}
+  .btn-ghost:hover{border-color:#F7F3EA; background:rgba(247,243,234,0.08);}
+  .btn-dark{background:var(--ink); color:var(--bg);}
+  .btn-dark:hover{background:var(--forest);}
+
+  /* spec strip — signature element, sits overlapping hero/next section seam */
+  .spec-strip{
+    position:relative; z-index:3; margin-top:-1px;
+  }
+  .spec-card{
+    background:var(--bg);
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    box-shadow:var(--shadow);
+  }
+  .spec-item{
+    padding:26px 28px; border-right:1px solid var(--line);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .spec-item:last-child{border-right:none;}
+  .spec-value{font-family:var(--ff-display); font-size:24px; color:var(--forest-deep);}
+  .spec-label{font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  @media (max-width:860px){
+    .spec-card{grid-template-columns:repeat(2, 1fr);}
+    .spec-item{border-bottom:1px solid var(--line);}
+    .spec-item:nth-child(2n){border-right:none;}
+  }
+  @media (max-width:640px){
+    .hero-inner{padding-top:130px; padding-bottom:90px;}
+  }
+
+  /* ============ SECTION SCAFFOLDING ============ */
+  section{position:relative;}
+  .section-pad{padding:120px 0;}
+  @media (max-width:860px){ .section-pad{padding:84px 0;} }
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px, 3.6vw, 44px); margin-top:16px;}
+  .section-head p{margin-top:18px; font-size:16px; line-height:1.7; color:var(--muted);}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ============ CONCEITO ============ */
+  .conceito{background:var(--bg);}
+  .conceito-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+  .conceito-media{aspect-ratio:4/5; }
+  .conceito-text p{font-size:16px; line-height:1.8; color:var(--ink-soft);}
+  .conceito-text p + p{margin-top:18px;}
+  .conceito-quote{
+    margin-top:30px; padding-left:22px; border-left:2px solid var(--bronze);
+    font-family:var(--ff-display); font-style:italic; font-size:19px; color:var(--forest-deep);
+  }
+  @media (max-width:860px){
+    .conceito-grid{grid-template-columns:1fr; gap:36px;}
+    .conceito-media{order:-1; aspect-ratio:16/10;}
+  }
+
+  /* ============ DIFERENCIAIS ============ */
+  .diferenciais{background:var(--surface);}
+  .am-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .am-item{
+    background:var(--surface); padding:34px 26px; display:flex; flex-direction:column; gap:16px; min-height:160px;
+    transition:background 0.25s ease;
+  }
+  .am-item:hover{background:var(--bg);}
+  .am-item svg{width:28px; height:28px; stroke:var(--forest); fill:none; stroke-width:1.4;}
+  .am-item span{font-size:14px; font-weight:600; color:var(--ink-soft);}
+  @media (max-width:860px){ .am-grid{grid-template-columns:repeat(2, 1fr);} }
+
+  /* ============ PLANTAS ============ */
+  .plantas{background:var(--bg);}
+  .plant-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  .plant-card{border:1px solid var(--line); background:var(--surface);}
+  .plant-media{aspect-ratio:16/11;}
+  .plant-body{padding:32px;}
+  .plant-meta{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze); font-weight:700;}
+  .plant-area{font-family:var(--ff-display); font-size:38px; margin-top:10px; color:var(--ink);}
+  .plant-list{margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;}
+  .plant-list li{
+    font-size:13px; padding:7px 14px; border:1px solid var(--line); color:var(--ink-soft); font-weight:600;
+  }
+  .plant-note{margin-top:20px; font-size:13px; color:var(--muted); line-height:1.6;}
+  .plant-link{margin-top:22px; display:inline-flex; font-size:13px; font-weight:700; color:var(--forest-deep); border-bottom:1px solid var(--bronze); padding-bottom:3px;}
+  @media (max-width:860px){ .plant-grid{grid-template-columns:1fr;} }
+
+  /* ============ LOCALIZAÇÃO ============ */
+  .local{background:var(--forest-deep); color:#F7F3EA;}
+  .local-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:60px; align-items:center;}
+  .local .section-head p{color:rgba(247,243,234,0.72);}
+  .local .eyebrow{color:var(--bronze-light);}
+  .local-list{margin-top:30px; display:flex; flex-direction:column; gap:16px;}
+  .local-list li{display:flex; gap:14px; font-size:15px; color:rgba(247,243,234,0.86); align-items:flex-start;}
+  .local-list svg{width:18px; height:18px; flex-shrink:0; margin-top:3px; stroke:var(--bronze-light); fill:none; stroke-width:1.6;}
+  .local-media{aspect-ratio:1/1; border:1px solid rgba(247,243,234,0.18); overflow:hidden; position:relative;}
+  @media (max-width:860px){ .local-grid{grid-template-columns:1fr; gap:36px;} }
+
+  /* ============ GALERIA ============ */
+  .galeria{background:var(--bg);}
+  .gal-grid{display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:220px; gap:14px;}
+  .gal-item{grid-column:span 1; grid-row:span 1;}
+  .gal-item.big{grid-column:span 2; grid-row:span 2;}
+  @media (max-width:860px){
+    .gal-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:160px;}
+    .gal-item.big{grid-column:span 2; grid-row:span 1;}
+  }
+
+  /* ============ LEAD FORM ============ */
+  .lead{background:var(--ink); color:#F7F3EA; position:relative; overflow:hidden;}
+  .lead::before{
+    content:""; position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M0 60 C100 100 140 20 240 60 S 340 120 400 80'/%3E%3Cpath d='M0 260 C100 300 160 220 260 260 S 360 320 400 280'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:520px 520px; opacity:1;
+  }
+  .lead-grid{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  .lead .eyebrow{color:var(--bronze-light);}
+  .lead h2{font-size:clamp(28px, 3.6vw, 42px); margin-top:16px; max-width:480px;}
+  .lead-copy p{margin-top:18px; font-size:16px; line-height:1.75; color:rgba(247,243,234,0.75); max-width:460px;}
+  .lead-perks{margin-top:30px; display:flex; flex-direction:column; gap:14px;}
+  .lead-perks li{display:flex; gap:12px; font-size:14px; color:rgba(247,243,234,0.85); align-items:flex-start;}
+  .lead-perks svg{width:18px; height:18px; flex-shrink:0; margin-top:2px; stroke:var(--bronze-light); fill:none; stroke-width:1.8;}
+
+  .form-card{background:var(--bg); color:var(--ink); padding:40px; box-shadow:var(--shadow);}
+  .form-row{margin-bottom:18px;}
+  .form-row label{display:block; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:var(--muted); margin-bottom:8px;}
+  .form-row input, .form-row select{
+    width:100%; border:1px solid var(--line); background:var(--surface);
+    padding:14px 14px; font-size:15px; font-family:var(--ff-body); color:var(--ink);
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .form-row input:focus, .form-row select:focus{
+    outline:none; border-color:var(--forest); background:var(--bg);
+  }
+  .form-check{display:flex; gap:10px; align-items:flex-start; margin:22px 0 24px;}
+  .form-check input{width:16px; height:16px; margin-top:3px; accent-color:var(--forest);}
+  .form-check label{font-size:12.5px; color:var(--muted); line-height:1.55; text-transform:none; letter-spacing:0; font-weight:500;}
+  .form-check a{color:var(--forest-deep); font-weight:700; border-bottom:1px solid var(--bronze);}
+  .form-submit{width:100%; justify-content:center; font-size:14px;}
+  .form-fineprint{margin-top:14px; font-size:11.5px; color:var(--muted); text-align:center;}
+  .form-success{display:none; text-align:center; padding:30px 10px;}
+  .form-success.is-visible{display:block;}
+  .form-success svg{width:42px; height:42px; stroke:var(--forest); fill:none; stroke-width:1.6; margin-bottom:16px;}
+  .form-success h3{font-size:22px; margin-bottom:10px;}
+  .form-success p{color:var(--muted); font-size:14px; line-height:1.6;}
+  .form-fields.is-hidden{display:none;}
+
+  @media (max-width:860px){
+    .lead-grid{grid-template-columns:1fr; gap:40px;}
+    .form-card{padding:28px;}
+  }
+
+  /* WhatsApp floating button */
+  .wa-float{
+    position:fixed; right:24px; bottom:24px; z-index:91;
+    width:54px; height:54px; border-radius:50%;
+    background:#FFFFFF; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(21,32,27,0.35);
+    transition:transform 0.2s ease;
+  }
+  .wa-float:hover{transform:scale(1.06);}
+  .wa-float img{width:32px; height:32px; object-fit:contain;}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--forest-deep); color:rgba(247,243,234,0.7); padding:64px 0 28px;}
+  .foot-top{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:48px; border-bottom:1px solid rgba(247,243,234,0.12);}
+  .foot-brand .brand-main{color:#F7F3EA;}
+  .foot-brand p{margin-top:16px; font-size:13.5px; line-height:1.7; max-width:280px; color:rgba(247,243,234,0.6);}
+  .foot-col h4{font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#F7F3EA; margin-bottom:16px; font-weight:700;}
+  .foot-col li{font-size:13.5px; margin-bottom:10px;}
+  .foot-col a:hover{color:var(--bronze-light);}
+  .foot-bottom{display:flex; justify-content:space-between; gap:20px; padding-top:26px; flex-wrap:wrap;}
+  .foot-legal{font-size:11.5px; line-height:1.7; color:rgba(247,243,234,0.45); max-width:760px;}
+  @media (max-width:860px){
+    .foot-top{grid-template-columns:1fr 1fr; gap:32px;}
+  }
+  @media (max-width:560px){
+    .foot-top{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Le Six Ibirapuera — início">
+      <span class="brand-main">LE SIX</span>
+      <span class="brand-sub">Ibirapuera</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#conceito">Conceito</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#plantas">Plantas</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#galeria">Galeria</a>
+      <a class="nav-cta" href="#contato">Quero ser avisado</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#conceito">Conceito</a>
+  <a href="#diferenciais">Diferenciais</a>
+  <a href="#plantas">Plantas</a>
+  <a href="#localizacao">Localização</a>
+  <a href="#galeria">Galeria</a>
+  <a class="btn btn-primary nav-cta" href="#contato">Quero ser avisado</a>
+  <div class="mobile-menu-foot">Le Six Ibirapuera · Lançamento de alto padrão em São Paulo</div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="placeholder" aria-hidden="true"></div>
+  <div class="placeholder-tag">Perspectiva ilustrada da fachada — substituir por imagem real</div>
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow"><span class="rule"></span><span>Novo lançamento · Ibirapuera, São Paulo</span></div>
+    <h1>O parque na janela.<br>O <em>seis-estrelas</em> na rotina.</h1>
+    <p class="hero-sub">Le Six Ibirapuera chega ao bairro mais verde de São Paulo com a mesma assinatura de serviço, acabamento e atenção ao detalhe que tornou a marca Le Six referência em moradia de alto padrão.</p>
+    <div class="hero-ctas">
+      <a href="#contato" class="btn btn-primary">Receber condições de pré-lançamento</a>
+      <a href="#conceito" class="btn btn-ghost">Conhecer o empreendimento</a>
+    </div>
+  </div>
+</section>
+
+<div class="spec-strip">
+  <div class="wrap">
+    <div class="spec-card">
+      <div class="spec-item">
+        <span class="spec-value">196 – 254 m²</span>
+        <span class="spec-label">Área privativa</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-value">3 ou 4</span>
+        <span class="spec-label">Suítes</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-value">3 ou 4</span>
+        <span class="spec-label">Vagas</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-value">Ibirapuera</span>
+        <span class="spec-label">Endereço</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONCEITO ============ -->
+<section class="conceito section-pad" id="conceito">
+  <div class="wrap conceito-grid">
+    <div class="conceito-media placeholder reveal">
+      <div class="placeholder-tag">Perspectiva ilustrada do living — substituir</div>
+    </div>
+    <div class="conceito-text reveal">
+      <span class="eyebrow">O conceito Le Six</span>
+      <h2 style="margin-top:16px; font-size:clamp(26px,3.2vw,38px);">Morar com o cuidado de uma hospedagem de luxo</h2>
+      <p>Le Six Ibirapuera nasce do mesmo conceito que deu nome à marca: tratar o dia a dia em casa com o padrão de atenção de um residencial seis estrelas — do lobby às áreas comuns, de cada acabamento à curadoria de serviços.</p>
+      <p>Agora esse conceito ganha um novo endereço, a poucos passos do Parque Ibirapuera, em uma planta pensada para famílias que buscam espaço, privacidade e uma rotina inteira resolvida dentro do próprio residencial.</p>
+      <p class="conceito-quote">"Um residencial pensado para que cada detalhe da rotina pareça parte de uma experiência, não uma tarefa."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section class="diferenciais section-pad" id="diferenciais">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Diferenciais</span>
+      <h2>Áreas comuns com curadoria de hotel</h2>
+      <p>Um clube completo dentro de casa — pensado para reduzir deslocamentos e ampliar a qualidade de vida de quem mora no Le Six Ibirapuera.</p>
+    </div>
+    <div class="am-grid reveal">
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6.5" r="2.5"/><path d="M2 19c1.6 0 2.4-1 4-1s2.4 1 4 1 2.4-1 4-1 2.4 1 4 1 2.4-1 4-1"/><path d="M2 14c1.6 0 2.4-1 4-1s2.4 1 4 1 2.4-1 4-1 2.4 1 4 1 2.4-1 4-1"/></svg>
+        <span>Piscina externa e raia coberta</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9v6"/><path d="M2 12h4"/><path d="M18 9v6"/><path d="M22 12h-4"/><path d="M6 12h12"/></svg>
+        <span>Fitness completo</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-2 6-5.2 6-9 0-3-2-5-6-8-4 3-6 5-6 8 0 3.8 2 7 6 9z"/></svg>
+        <span>Spa e saunas</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="9" rx="1"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+        <span>Espaço gourmet</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M5 6l2.5 2.5M19 6l-2.5 2.5M3 13h4M17 13h4M12 18v4M7.5 19l2-2M16.5 19l-2-2"/><circle cx="12" cy="13" r="3"/></svg>
+        <span>Salão de festas</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="1.4"/><circle cx="16" cy="9" r="1.4"/><circle cx="5" cy="13" r="1.2"/><circle cx="19" cy="13" r="1.2"/><path d="M12 14c-2.8 0-5 1.6-5 3.6V19h10v-1.4c0-2-2.2-3.6-5-3.6z"/></svg>
+        <span>Espaço pet</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M3 8h18"/><path d="M9 21h6"/></svg>
+        <span>Quadra esportiva</span>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5"/><path d="M2 18h20"/><path d="M6 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg>
+        <span>Lounge & rooftop</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANTAS ============ -->
+<section class="plantas section-pad" id="plantas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Plantas</span>
+      <h2>Duas metragens, o mesmo padrão de excelência</h2>
+      <p>Configurações com 3 ou 4 suítes e 3 ou 4 vagas, de acordo com a metragem e a torre escolhida. Fale com nosso time para receber o mapeamento completo de plantas e disponibilidade.</p>
+    </div>
+    <div class="plant-grid reveal">
+      <div class="plant-card">
+        <div class="plant-media placeholder"><div class="placeholder-tag">Planta ilustrativa — substituir</div></div>
+        <div class="plant-body">
+          <span class="plant-meta">Tipo A</span>
+          <div class="plant-area">196 m²</div>
+          <ul class="plant-list">
+            <li>3 ou 4 suítes</li>
+            <li>3 ou 4 vagas</li>
+          </ul>
+          <p class="plant-note">Configuração de entrada da torre, com varanda gourmet integrada e living amplo.</p>
+          <a class="plant-link" href="#contato">Solicitar planta completa →</a>
+        </div>
+      </div>
+      <div class="plant-card">
+        <div class="plant-media placeholder"><div class="placeholder-tag">Planta ilustrativa — substituir</div></div>
+        <div class="plant-body">
+          <span class="plant-meta">Tipo B</span>
+          <div class="plant-area">254 m²</div>
+          <ul class="plant-list">
+            <li>3 ou 4 suítes</li>
+            <li>3 ou 4 vagas</li>
+          </ul>
+          <p class="plant-note">A maior metragem do residencial, com suíte master ampliada e dependências completas.</p>
+          <a class="plant-link" href="#contato">Solicitar planta completa →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCALIZAÇÃO ============ -->
+<section class="local section-pad" id="localizacao">
+  <div class="wrap local-grid">
+    <div class="reveal">
+      <span class="eyebrow">Localização</span>
+      <h2 style="margin-top:16px; font-size:clamp(26px,3.2vw,38px);">A poucos passos do Parque Ibirapuera</h2>
+      <p style="margin-top:18px; font-size:16px; line-height:1.7;">Em uma das regiões mais valorizadas e desejadas de São Paulo, o Le Six Ibirapuera coloca o maior parque urbano da cidade na rotina de quem mora ali — com fácil acesso a cultura, gastronomia e os principais polos corporativos.</p>
+      <ul class="local-list">
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> A poucos minutos a pé do Parque Ibirapuera</li>
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg> Próximo a museus, MASP, Bienal e Pavilhão Japonês</li>
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Fácil acesso à Av. 23 de Maio e às principais vias da zona sul</li>
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg> Vizinhança de escolas, hospitais e centros corporativos de referência</li>
+      </ul>
+      <a href="#contato" class="btn btn-primary" style="margin-top:32px;">Quero Mais Informações</a>
+    </div>
+    <div class="local-media reveal">
+      <iframe
+        src="https://www.google.com/maps?q=-23.60142583080136,-46.65941793450245&z=16&output=embed"
+        width="100%" height="100%" style="border:0;"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização do Le Six Ibirapuera">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="galeria section-pad" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galeria</span>
+      <h2>Perspectivas ilustradas do empreendimento</h2>
+      <p>Imagens meramente ilustrativas. As perspectivas finais serão substituídas pelas artes oficiais do Le Six Ibirapuera.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal-item big placeholder"><div class="placeholder-tag">Fachada — substituir</div></div>
+      <div class="gal-item placeholder"><div class="placeholder-tag">Piscina — substituir</div></div>
+      <div class="gal-item placeholder"><div class="placeholder-tag">Lobby — substituir</div></div>
+      <div class="gal-item placeholder"><div class="placeholder-tag">Lounge — substituir</div></div>
+      <div class="gal-item placeholder"><div class="placeholder-tag">Living decorado — substituir</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD FORM ============ -->
+<section class="lead section-pad" id="contato">
+  <div class="wrap lead-grid">
+    <div class="lead-copy reveal">
+      <span class="eyebrow">Pré-lançamento</span>
+      <h2>Garanta condições exclusivas antes do lançamento oficial</h2>
+      <p>Deixe seus dados e um de nossos especialistas Le Six entra em contato com a tabela de pré-lançamento, plantas completas e condições especiais para os primeiros interessados.</p>
+      <ul class="lead-perks">
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Atendimento individual com especialista do empreendimento</li>
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Tabela de vendas e condições de pré-lançamento</li>
+        <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Resposta em até 1 dia útil</li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal">
+      <form id="leadForm" novalidate>
+        <div class="form-fields" id="formFields">
+          <div class="form-row">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+          </div>
+          <div class="form-row">
+            <label for="whatsapp">WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 90000-0000" required>
+          </div>
+          <div class="form-row">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@email.com" required>
+          </div>
+          <div class="form-row">
+            <label for="tipologia">Metragem de interesse</label>
+            <select id="tipologia" name="tipologia">
+              <option value="196m2">196 m²</option>
+              <option value="254m2">254 m²</option>
+              <option value="indefinido">Ainda não decidi</option>
+            </select>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">Concordo em ser contatado por e-mail/WhatsApp e estou de acordo com a <a href="#">Política de Privacidade</a>.</label>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Quero receber a tabela de pré-lançamento</button>
+          <p class="form-fineprint">Seus dados estão protegidos e não serão compartilhados com terceiros.</p>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+          <h3>Recebemos seu interesse!</h3>
+          <p>Um especialista Le Six Ibirapuera vai entrar em contato em breve com as condições de pré-lançamento.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-main">LE SIX</span><br>
+        <span class="brand-sub">Ibirapuera</span>
+        <p>Um novo endereço da linha Le Six, com o padrão de serviço de um residencial seis estrelas a poucos passos do Parque Ibirapuera.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Empreendimento</h4>
+        <ul>
+          <li><a href="#conceito">Conceito</a></li>
+          <li><a href="#plantas">Plantas</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="tel:+5511000000000">(11) 0000-0000 [substituir]</a></li>
+          <li><a href="mailto:contato@lesixibirapuera.com.br">contato@lesixibirapuera.com.br [substituir]</a></li>
+          <li><a href="#contato">Falar com um especialista</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-legal">Material exclusivamente publicitário. Imagens e perspectivas meramente ilustrativas, sujeitas a alterações sem aviso prévio. Metragens, plantas, vagas e demais especificações conforme memorial de incorporação registrado. CRECI 000.000-J [substituir]. © 2026 Le Six Ibirapuera. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING ELEMENTS ============ -->
+<a class="wa-float" href="https://wa.me/5511000000000?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Le%20Six%20Ibirapuera." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png" alt="WhatsApp" width="32" height="32">
+</a>
+
+<script>
+  // ============ NAV SCROLL STATE ============
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 40) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ============ MOBILE MENU ============
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('is-open');
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }));
+
+  // ============ SCROLL REVEAL ============
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // ============ LEAD FORM SUBMIT ============
+  // Front-end only: validates and shows a success state.
+  // To go live, replace the block marked below with a real request, e.g.:
+  //   await fetch('https://YOUR-CRM-OR-WEBHOOK-ENDPOINT', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(payload)
+  //   });
+  const leadForm = document.getElementById('leadForm');
+  const formFields = document.getElementById('formFields');
+  const formSuccess = document.getElementById('formSuccess');
+
+  leadForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!leadForm.checkValidity()) {
+      leadForm.reportValidity();
+      return;
+    }
+
+    const payload = {
+      nome: document.getElementById('nome').value,
+      whatsapp: document.getElementById('whatsapp').value,
+      email: document.getElementById('email').value,
+      tipologia: document.getElementById('tipologia').value,
+      origem: 'landing-le-six-ibirapuera',
+      data: new Date().toISOString()
+    };
+
+    // ---- INTEGRATION POINT: send `payload` to your CRM / webhook / RD Station here ----
+    console.log('Novo lead capturado:', payload);
+
+    formFields.classList.add('is-hidden');
+    formSuccess.classList.add('is-visible');
+  });
+</script>
+
+</body>
+</html>
